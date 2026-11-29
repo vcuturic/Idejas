@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS idea_members (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 
     idea_id BIGINT NOT NULL
-        REFERENCES posts(id),
+        REFERENCES ideas(id),
 
     user_id BIGINT NOT NULL
         REFERENCES users(id),

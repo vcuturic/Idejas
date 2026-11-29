@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
-	umcn VARCHAR(20) UNIQUE, -- Unique Master Citizen Number
+	umcn VARCHAR(20) UNIQUE,
     email VARCHAR(50) NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
     display_name VARCHAR(50),
@@ -23,3 +23,5 @@ CREATE TABLE IF NOT EXISTS users (
 	role VARCHAR(20) NOT NULL DEFAULT 'USER'
 	CHECK (role IN ('USER', 'MODERATOR', 'ADMIN'))
 );
+
+COMMENT ON COLUMN users.umcn IS 'Unique Master Citizenship Number.';

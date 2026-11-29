@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS appreciations (
         REFERENCES users(id),
 
     idea_id BIGINT NOT NULL
-        REFERENCES posts(id),
+        REFERENCES ideas(id),
 
     post_id BIGINT NOT NULL
         REFERENCES posts(id),

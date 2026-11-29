@@ -1,6 +1,6 @@
-CREATE TABLE IF NOT EXISTS post_required_tags (
-    post_id BIGINT NOT NULL
-        REFERENCES posts(id),
+CREATE TABLE IF NOT EXISTS idea_required_tags (
+    idea_id BIGINT NOT NULL
+        REFERENCES ideas(id),
 
     tag_id BIGINT NOT NULL
         REFERENCES tags(id),
@@ -22,5 +22,5 @@ CREATE TABLE IF NOT EXISTS post_required_tags (
         'DOCTORAL_DEGREE'
     )),
 
-    PRIMARY KEY (post_id, tag_id)
+    PRIMARY KEY (idea_id, tag_id)
 );
