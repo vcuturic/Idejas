@@ -24,4 +24,12 @@ CREATE TABLE IF NOT EXISTS users (
 	CHECK (role IN ('USER', 'MODERATOR', 'ADMIN'))
 );
 
+INSERT INTO users (username, email, password_hash)
+VALUES (
+    'vcuturic99',
+    'v.cuturic99@gmail.com',
+    'pwhash123'
+)
+RETURNING *;
+
 COMMENT ON COLUMN users.umcn IS 'Unique Master Citizenship Number.';
