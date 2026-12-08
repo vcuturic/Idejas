@@ -1,20 +1,20 @@
 package rs.idejas.api.controllers
-
-import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RestController
+import rs.idejas.api.dto.UserDTO
+import rs.idejas.dal.repositories.UserRepository
 
 @RestController
 class UserController(
-    private val jdbcTemplate: JdbcTemplate
+    private val userRepository: UserRepository
 ) {
-    @GetMapping("/users")
-    fun getUsers(): List<Map<String, Any?>> {
-        return jdbcTemplate.queryForList(
-            """
-            SELECT username, email, password_hash
-            FROM users
-            """
+    @GetMapping("/api/users")
+    fun getUsers() = userRepository.findAll().map()
+    {
+        UserDTO(
+            id = it.id!!,
+            username = it.username,
+            displayName = it.displayName
         )
     }
 }
