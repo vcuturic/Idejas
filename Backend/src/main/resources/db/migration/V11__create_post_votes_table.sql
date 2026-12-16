@@ -7,8 +7,7 @@ CREATE TABLE IF NOT EXISTS post_votes (
     user_id BIGINT NOT NULL
         REFERENCES users(id),
 
-    vote_type VARCHAR(10) NOT NULL
-        CHECK (vote_type IN ('LIKE', 'DISLIKE')),
+    post_liked BOOLEAN NOT NULL DEFAULT TRUE
 
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
