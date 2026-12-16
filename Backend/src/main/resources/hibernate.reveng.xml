@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-reverse-engineering PUBLIC
+        "-//Hibernate/Hibernate Reverse Engineering DTD 3.0//EN"
+        "http://hibernate.org">
+<hibernate-reverse-engineering>
+    <schema-selection match-schema="public"/>
+    <!-- Exclude Flyway/Liquibase migration history tables -->
+    <table-filter match-name="flyway_schema_history" exclude="true"/>
+    <table-filter match-name="databasechangelog.*" exclude="true"/>
+</hibernate-reverse-engineering>

@@ -3,7 +3,7 @@ CREATE TABLE IF NOT EXISTS posts (
     author_id BIGINT NOT NULL REFERENCES users(id),
     title VARCHAR(50),
     content TEXT NOT NULL,
-	root_post_id BIGINT REFERENCES posts(id),
+	root_post_id BIGINT NOT NULL REFERENCES posts(id),
     parent_post_id BIGINT REFERENCES posts(id),
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -15,3 +15,4 @@ CREATE TABLE IF NOT EXISTS posts (
 
 COMMENT ON COLUMN posts.root_post_id IS 'Original post that the discussion belongs to.';
 COMMENT ON COLUMN posts.parent_post_id IS 'Post this reply directly responds to.';
+COMMENT ON COLUMN posts.title IS 'Title of a discussion post, comments do not need this.';

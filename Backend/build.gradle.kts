@@ -4,6 +4,8 @@ plugins {
     id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
     kotlin("plugin.jpa") version "2.4.21"
+
+    //id("org.hibernate.tool.hibernate-tools-gradle") version "7.2.24.Final"
 }
 
 group = "rs.idejas"
@@ -35,6 +37,26 @@ dependencies {
     runtimeOnly("org.postgresql:postgresql")
     runtimeOnly("org.flywaydb:flyway-database-postgresql")
 }
+
+/*
+  Hibernate Tools runs during the Gradle build, not as part of the application.
+  Therefore, it needs the PostgreSQL JDBC driver on the buildscript classpath
+  to connect to the database during entity generation.
+
+  The application's runtimeOnly dependency isn't available to the Hibernate
+  Tools plugin, so the driver must be added separately here.
+*/
+//buildscript {
+//    dependencies {
+//        classpath("org.postgresql:postgresql:42.7.4")
+//    }
+//}
+
+//hibernateTools {
+//    packageName = "rs.idejas.dal.entities"
+//    outputFolder = "src/main/kotlin"
+//    hibernateProperties = "hibernate-tools.properties"
+//}
 
 kotlin {
     compilerOptions {
