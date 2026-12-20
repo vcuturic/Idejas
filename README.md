@@ -12,7 +12,15 @@ The platform allows users to:
 The goal is to create an safe environment where ideas can develop into something more.
 
 ## Database
-Schema: [Click me.](https://dbdiagram.io/d/Idejas_0-2-6b0c79b865147998023e272a) 
+Schema v0.3: <a href="https://dbdiagram.io/d/Idejas_0-3-6b280794458fa74b311543b0" target="_blank">Click me</a>
+<br>
+Schema v0.2: <a href="https://dbdiagram.io/d/Idejas_0-2-6b0c79b865147998023e272a" target="_blank">Click me</a>
+### Database Schema History
+| Version | Changes |
+|---|---|
+| 0.3 | Separated comments from posts; introduced the `comments` table with support for nested replies. |
+| 0.2 | Initial schema with posts supporting nested discussions. |
+
 ## Documents
 Use Case Diagram: [Click me.](https://drive.google.com/file/d/1XZKYvDhhe8F-heKm-0KA5fwFudjFIlbp/view?usp=sharing) 
 
@@ -22,8 +30,8 @@ The following software is required to develop and run the application locally.
 
 | Software | Version | Purpose |
 |---|---|---|
-| Node.js |  | Frontend development and execution |
-| npm |  | Frontend dependency management |
+| Node.js | v20.20.2 | Frontend development and execution |
+| npm | 10.8.2 | Frontend dependency management |
 | JDK | 25 (Eclipse Temurin) | Backend development and execution |
 | pgAdmin 4 | 9.19 | Frontend dependency management |
 | PostgreSQL | 19.0-1 | Database server |
