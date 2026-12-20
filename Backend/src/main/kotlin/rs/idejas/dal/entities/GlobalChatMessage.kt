@@ -5,7 +5,7 @@ import java.time.Instant
 
 @Entity
 @Table(name = "global_chat_messages")
-class GlobalChatMessages {
+class GlobalChatMessage {
     
     @field:Id
     @field:GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,7 +13,7 @@ class GlobalChatMessages {
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "user_id", nullable = false)
-    lateinit var user: Users
+    lateinit var user: User
 
     lateinit var content: String
 

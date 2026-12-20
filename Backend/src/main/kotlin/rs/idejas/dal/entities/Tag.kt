@@ -4,7 +4,7 @@ import jakarta.persistence.*
 
 @Entity
 @Table(name = "tags")
-class Tags {
+class Tag {
 
     @field:Id
     @field:GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,8 +17,8 @@ class Tags {
     lateinit var qualificationLevel: String
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "tag")
-    var userTags: MutableSet<UserTags> = mutableSetOf()
+    var userTags: MutableSet<UserTag> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "tag")
-    var ideaRequiredTags: MutableSet<IdeaRequiredTags> = mutableSetOf()
+    var ideaRequiredTags: MutableSet<IdeaRequiredTag> = mutableSetOf()
 }

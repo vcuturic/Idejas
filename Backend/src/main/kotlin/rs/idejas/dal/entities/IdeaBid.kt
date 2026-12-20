@@ -1,26 +1,27 @@
 package rs.idejas.dal.entities
 
 import jakarta.persistence.*
+import java.math.BigDecimal
 import java.time.Instant
 
 @Entity
-@Table(name = "post_votes", uniqueConstraints = [UniqueConstraint(columnNames = ["post_id", "user_id"])])
-class PostVotes {
+@Table(name = "idea_bids")
+class IdeaBid {
 
     @field:Id
     @field:GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null
 
     @field:ManyToOne(fetch = FetchType.LAZY)
-    @field:JoinColumn(name = "user_id")
-    lateinit var user: Users
+    @field:JoinColumn(name = "bidder_id")
+    lateinit var bidder: User
 
     @field:ManyToOne(fetch = FetchType.LAZY)
-    @field:JoinColumn(name = "post_id")
-    lateinit var post: Posts
+    @field:JoinColumn(name = "listing_id")
+    lateinit var ideaListing: IdeaListing
 
-    @field:Column(name = "post_liked", nullable = false)
-    var postLiked: Boolean = true
+    @field:Column(precision = 12, scale = 2)
+    lateinit var amount: BigDecimal
 
     @field:Column(name = "created_at", nullable = false, length = 35)
     var createdAt: Instant? = null

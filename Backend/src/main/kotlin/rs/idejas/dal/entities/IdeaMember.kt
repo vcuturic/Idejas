@@ -1,12 +1,11 @@
 package rs.idejas.dal.entities
 
 import jakarta.persistence.*
-import java.sql.Timestamp
 import java.time.Instant
 
 @Entity
 @Table(name = "idea_members")
-class IdeaMembers  {
+class IdeaMember  {
 
     @field:Id
     @field:GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -14,11 +13,11 @@ class IdeaMembers  {
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "user_id")
-    lateinit var user: Users
+    lateinit var user: User
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "idea_id")
-    lateinit var idea: Ideas
+    lateinit var idea: Idea
 
     @field:Column(name = "team_role", length = 30)
     lateinit var teamRole: String

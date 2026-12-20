@@ -5,7 +5,7 @@ import jakarta.persistence.Embeddable
 import java.io.Serializable
 
 @Embeddable
-data class UserTagsId (
+data class UserTagId (
     @field:Column(name = "tag_id", nullable = false)
     var tagId: Long = 0,
 

@@ -4,22 +4,22 @@ import jakarta.persistence.*
 
 @Entity
 @Table(name = "idea_required_tags")
-class IdeaRequiredTags {
+class IdeaRequiredTag {
 
     @field:AttributeOverrides(
         AttributeOverride(name = "ideaId", column = Column(name = "idea_id", nullable = false)),
         AttributeOverride(name = "tagId", column = Column(name = "tag_id", nullable = false))
     )
     @field:EmbeddedId
-    var id: IdeaRequiredTagsId? = null
+    var id: IdeaRequiredTagId? = null
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "tag_id", insertable = false, updatable = false)
-    lateinit var tag: Tags
+    lateinit var tag: Tag
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "idea_id", insertable = false, updatable = false)
-    lateinit var idea: Ideas
+    lateinit var idea: Idea
 
     @field:Column(name = "min_verification", length = 30)
     lateinit var minVerification: String

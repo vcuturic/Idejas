@@ -5,7 +5,7 @@ import jakarta.persistence.Embeddable
 import java.io.Serializable
 
 @Embeddable
-class IdeaRequiredTagsId (
+class IdeaRequiredTagId (
     @field:Column(name = "idea_id", nullable = false)
     var ideaId: Long = 0,
 

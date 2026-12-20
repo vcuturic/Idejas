@@ -2,114 +2,113 @@
 package rs.idejas.dal.entities
 
 import jakarta.persistence.*
-import java.io.Serializable
 import java.time.Instant
 
 @Entity
 @Table(name = "users")
-class Users : Serializable {
+class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null
 
-    @Column(name = "username", unique = true, length = 50)
+    @field:Column(name = "username", unique = true, length = 50)
     lateinit var username: String
 
-    @Column(name = "umcn", unique = true, length = 20)
+    @field:Column(name = "umcn", unique = true, length = 20)
     var umcn: String? = null
 
-    @Column(name = "email", unique = true, length = 50)
+    @field:Column(name = "email", unique = true, length = 50)
     var email: String? = null
 
-    @Column(name = "password_hash")
+    @field:Column(name = "password_hash")
     lateinit var passwordHash: String
 
-    @Column(name = "display_name", length = 50)
+    @field:Column(name = "display_name", length = 50)
     var displayName: String? = null
 
     var bio: String? = null
 
-    @Column(name = "profile_picture_url")
+    @field:Column(name = "profile_picture_url")
     var profilePictureUrl: String? = null
 
-    @Column(name = "created_at", nullable = false)
+    @field:Column(name = "created_at", nullable = false)
     var createdAt: Instant? = null
 
-    @Column(name = "updated_at", nullable = false)
+    @field:Column(name = "updated_at", nullable = false)
     var updatedAt: Instant? = null
 
-    @Column(name = "is_active", nullable = false)
+    @field:Column(name = "is_active", nullable = false)
     var isActive: Boolean = true
 
-    @Column(name = "is_banned", nullable = false)
+    @field:Column(name = "is_banned", nullable = false)
     var isBanned: Boolean = false
 
-    @Column(name = "is_online", nullable = false)
+    @field:Column(name = "is_online", nullable = false)
     var isOnline: Boolean = false
 
-    @Column(name = "is_email_verified", nullable = false)
+    @field:Column(name = "is_email_verified", nullable = false)
     var isEmailVerified: Boolean = false
 
-    @Column(name = "is_phone_verified", nullable = false)
+    @field:Column(name = "is_phone_verified", nullable = false)
     var isPhoneVerified: Boolean = false
 
-    @Column(name = "is_identity_verified", nullable = false)
+    @field:Column(name = "is_identity_verified", nullable = false)
     var isIdentityVerified: Boolean = false
 
-    @Column(name = "email_verified_at")
+    @field:Column(name = "email_verified_at")
     var emailVerifiedAt: Instant? = null
 
-    @Column(name = "phone_verified_at")
+    @field:Column(name = "phone_verified_at")
     var phoneVerifiedAt: Instant? = null
 
-    @Column(name = "identity_verified_at")
+    @field:Column(name = "identity_verified_at")
     var identityVerifiedAt: Instant? = null
 
-    @Column(name = "last_seen_at")
+    @field:Column(name = "last_seen_at")
     var lastSeenAt: Instant? = null
 
-    @Column(length = 20)
+    @field:Column(length = 20)
     lateinit var role: String
 
     // Relationships
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "receiver")
-    var appreciations: MutableSet<Appreciations> = mutableSetOf()
+    var appreciations: MutableSet<Appreciation> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "sender")
-    var appreciatedUsers: MutableSet<Appreciations> = mutableSetOf()
+    var appreciatedUsers: MutableSet<Appreciation> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "owner")
-    var ideasOwned: MutableSet<Ideas> = mutableSetOf()
+    var ideasOwned: MutableSet<Idea> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "author")
-    var posts: MutableSet<Posts> = mutableSetOf()
+    var posts: MutableSet<Post> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "sender")
-    var messagesSent: MutableSet<Messages> = mutableSetOf()
+    var messagesSent: MutableSet<Message> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "receiver")
-    var messagesReceived: MutableSet<Messages> = mutableSetOf()
+    var messagesReceived: MutableSet<Message> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "owner")
     var ideasOwnedPreviously: MutableSet<IdeaOwnershipHistory> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "user")
-    var votedOnPosts: MutableSet<PostVotes> = mutableSetOf()
+    var votedOnPosts: MutableSet<PostVote> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "seller")
-    var ideaListings: MutableSet<IdeaListings> = mutableSetOf()
+    var ideaListings: MutableSet<IdeaListing> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "bidder")
-    var bidsOnIdeas: MutableSet<IdeaBids> = mutableSetOf()
+    var bidsOnIdeas: MutableSet<IdeaBid> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "user")
-    var userPartOfTeams: MutableSet<IdeaMembers> = mutableSetOf()
+    var userPartOfTeams: MutableSet<IdeaMember> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "user")
-    var globalChatMessages: MutableSet<GlobalChatMessages> = mutableSetOf()
+    var globalChatMessages: MutableSet<GlobalChatMessage> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "user")
-    var userTags: MutableSet<UserTags> = mutableSetOf()
+    var userTags: MutableSet<UserTag> = mutableSetOf()
 }

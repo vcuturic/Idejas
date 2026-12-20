@@ -5,7 +5,7 @@ import java.time.Instant
 
 @Entity
 @Table(name = "posts")
-class Posts {
+class Post {
 
     @field:Id
     @field:GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,15 +13,15 @@ class Posts {
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "author_id")
-    lateinit var author: Users
+    lateinit var author: User
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "root_post_id")
-    lateinit var rootPost: Posts
+    lateinit var rootPost: Post
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "parent_post_id")
-    lateinit var parentPost: Posts
+    lateinit var parentPost: Post
 
     @field:Column(length = 50)
     var title: String? = null
@@ -41,35 +41,35 @@ class Posts {
     lateinit var status: String
 
     @field:OneToOne(fetch = FetchType.LAZY, mappedBy = "post")
-    lateinit var idea: Ideas
+    lateinit var idea: Idea
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "post")
-    var postVotes: MutableSet<PostVotes> = mutableSetOf()
+    var postVotes: MutableSet<PostVote> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "post")
-    var appreciations: MutableSet<Appreciations> = mutableSetOf()
+    var appreciations: MutableSet<Appreciation> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "rootPost")
-    var rootPosts: MutableSet<Posts> = mutableSetOf()
+    var rootPosts: MutableSet<Post> = mutableSetOf()
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "parentPost")
-    var parentPosts: MutableSet<Posts> = mutableSetOf()
+    var parentPosts: MutableSet<Post> = mutableSetOf()
 
-    fun addVote(vote: PostVotes) {
+    fun addVote(vote: PostVote) {
         postVotes.add(vote)
         vote.post = this
     }
 
-    fun removeVote(vote: PostVotes) {
+    fun removeVote(vote: PostVote) {
         postVotes.remove(vote)
     }
 
-    fun addAppreciation(appreciation: Appreciations) {
+    fun addAppreciation(appreciation: Appreciation) {
         appreciations.add(appreciation)
         appreciation.post = this
     }
 
-    fun removeAppreciation(appreciation: Appreciations) {
+    fun removeAppreciation(appreciation: Appreciation) {
         appreciations.remove(appreciation)
     }
 }

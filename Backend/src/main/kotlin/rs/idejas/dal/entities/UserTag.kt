@@ -5,7 +5,7 @@ import java.time.Instant
 
 @Entity
 @Table(name = "user_tags")
-class UserTags {
+class UserTag {
 
     @field:AttributeOverrides(
         AttributeOverride(name = "tagId", column = Column(name = "tag_id", nullable = false)),
@@ -13,15 +13,15 @@ class UserTags {
     )
 
     @field:EmbeddedId
-    var id: UserTagsId? = null
+    var id: UserTagId? = null
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "tag_id", insertable = false, updatable = false)
-    lateinit var tag: Tags
+    lateinit var tag: Tag
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "user_id", insertable = false, updatable = false)
-    lateinit var user: Users
+    lateinit var user: User
 
     @field:Column(name = "verification_status", nullable = false, length = 20)
     var verificationStatus: String = "SELF_DECLARED"

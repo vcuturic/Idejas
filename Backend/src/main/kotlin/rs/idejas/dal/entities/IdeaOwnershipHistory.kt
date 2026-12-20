@@ -13,11 +13,11 @@ class IdeaOwnershipHistory {
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "owner_id")
-    lateinit var owner: Users
+    lateinit var owner: User
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "idea_id")
-    lateinit var idea: Ideas
+    lateinit var idea: Idea
 
     @field:Column(name = "valid_from", length = 35)
     lateinit var validFrom: Instant

@@ -1,14 +1,12 @@
 package rs.idejas.dal.entities
 
 import jakarta.persistence.*
-import java.io.Serializable
 import java.math.BigDecimal
-import java.sql.Timestamp
 import java.time.Instant
 
 @Entity
 @Table(name = "idea_listings")
-class IdeaListings {
+class IdeaListing {
     
     @field:Id
     @field:GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,11 +14,11 @@ class IdeaListings {
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "seller_id")
-    lateinit var seller: Users
+    lateinit var seller: User
 
     @field:ManyToOne(fetch = FetchType.LAZY)
     @field:JoinColumn(name = "idea_id")
-    lateinit var idea: Ideas
+    lateinit var idea: Idea
 
     @field:Column(name = "starting_price", precision = 12, scale = 2)
     lateinit var startingPrice: BigDecimal
@@ -41,14 +39,14 @@ class IdeaListings {
     lateinit var expiresAt: Instant
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "ideaListing")
-    var ideaBids: MutableSet<IdeaBids> = mutableSetOf()
+    var ideaBids: MutableSet<IdeaBid> = mutableSetOf()
 
-    fun addBid(bid: IdeaBids) {
+    fun addBid(bid: IdeaBid) {
         ideaBids.add(bid)
         bid.ideaListing = this
     }
 
-    fun removeBid(bid: IdeaBids) {
+    fun removeBid(bid: IdeaBid) {
         ideaBids.remove(bid)
     }
 }
