@@ -2,7 +2,6 @@ package rs.idejas.api.controllers
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
-import rs.idejas.api.dto.UserDTO
 import rs.idejas.bl.services.UserService
 
 @RestController

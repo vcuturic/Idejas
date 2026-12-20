@@ -1,4 +1,4 @@
-package rs.idejas.api.dto
+package rs.idejas.api.dto.users
 
 data class UserDTO(
     val id: Long,
