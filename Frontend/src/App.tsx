@@ -1,11 +1,13 @@
 import './App.css'
-import UserList from './components/UserList';
+import PostEditor from './components/posts/PostEditor/PostEditor';
+import PostList from './components/posts/PostList';
 
 function App() {
     return (
-        <main>
-            <h1>Idejas</h1>
-            <UserList />
+         <main>
+            <PostEditor />
+            <hr />
+            <PostList />
         </main>
     );
 }

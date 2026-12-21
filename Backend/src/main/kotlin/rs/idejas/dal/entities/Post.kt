@@ -2,6 +2,8 @@
 package rs.idejas.dal.entities
 
 import jakarta.persistence.*
+import org.hibernate.annotations.JdbcTypeCode
+import org.hibernate.type.SqlTypes
 import java.time.Instant
 
 @Entity
@@ -12,7 +14,8 @@ class Post(
     @field:JoinColumn(name = "author_id")
     var author: User,
 
-    @field:Column(nullable = false)
+    @field:JdbcTypeCode(SqlTypes.JSON)
+    @field:Column(nullable = false, columnDefinition = "jsonb")
     var content: String,
 
     @field:Column(length = 50)

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getUsers } from "../services/userService";
+import { getUsers } from "../services/UserService";
 import type { User } from "../models/User";
 
 function UserList() {
