@@ -3,11 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { PrimeReactProvider } from '@primereact/ui/config';
-import Aura from '@primeuix/themes/aura';
+import { appPreset } from './theme/preset';
 
 const primereact = {
     theme: {
-        preset: Aura
+        preset: appPreset,
+        options: {
+            darkModeSelector: '.app-dark'
+        }
     },
     license: import.meta.env.VITE_PRIMEUI_LICENSE
 };

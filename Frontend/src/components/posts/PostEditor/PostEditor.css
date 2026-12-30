@@ -1,0 +1,121 @@
+.post-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: 5px;
+    background: var(--p-content-background);
+    color: var(--p-text-color);
+}
+
+.post-editor-types {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.post-editor-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+}
+
+.post-editor-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--app-heading-color);
+    font-weight: 600;
+}
+
+.post-editor-counter {
+    margin-left: auto;
+    color: var(--p-text-muted-color);
+    font-size: 0.75rem;
+    font-weight: normal;
+}
+
+.post-editor-error {
+    color: var(--app-dislike-color);
+}
+
+.editor-box {
+    border: 1px solid var(--p-form-field-border-color);
+    border-radius: 5px;
+}
+
+.editor-box:focus-within {
+    border-color: var(--p-primary-color);
+}
+
+.editor-toolbar,
+.editor-link-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.375rem;
+    border-bottom: 1px solid var(--p-content-border-color);
+}
+
+.editor-link-bar {
+    flex-wrap: nowrap;
+}
+
+.editor-tool-group {
+    display: flex;
+    gap: 0.125rem;
+    padding-right: 0.375rem;
+    border-right: 1px solid var(--p-content-border-color);
+}
+
+.editor-tool-group:last-child {
+    border-right: 0;
+}
+
+.editor-toolbar .p-button.editor-tool-active,
+.editor-toolbar .p-button.editor-tool-active:not(:disabled):hover {
+    background: var(--p-highlight-background);
+    color: var(--p-primary-color);
+}
+
+/* PrimeIcons has no redo icon, so mirror undo. */
+.editor-tool .editor-redo-icon {
+    transform: scaleX(-1);
+}
+
+.editor-code-block-icon {
+    font-family: monospace;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.post-editor .tiptap {
+    min-height: 260px;
+    padding: 1rem;
+    outline: none;
+    overflow-wrap: anywhere;
+}
+
+.post-editor .tiptap > :first-child {
+    margin-top: 0;
+}
+
+.idea-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.idea-fields .post-editor-field {
+    flex: 1 1 16rem;
+}
+
+.post-editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}

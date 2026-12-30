@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import type { Post } from '../../models/Post'
 import { getPosts } from '../../services/PostService'
-import PostCard from './PostCard'
+import PostCard from './PostCard/PostCard'
 
 export default function PostList() {
     const [posts, setPosts] = useState<Post[]>([])

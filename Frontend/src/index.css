@@ -1,11 +1,20 @@
-.tiptap {
-    min-height: 200px;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    outline: none;
+:root {
+    --app-heading-color: var(--p-blue-800);
+    --app-level-color: var(--p-red-700);
+    --app-level-border-color: var(--p-red-600);
+    --app-like-color: var(--p-blue-600);
+    --app-dislike-color: var(--p-red-600);
 }
 
-.tiptap:focus {
-    border-color: #6366f1;
+:root.app-dark {
+    --app-heading-color: var(--p-text-color);
+    --app-level-color: var(--p-text-color);
+    --app-level-border-color: var(--p-content-border-color);
+    --app-like-color: var(--p-blue-400);
+    --app-dislike-color: var(--p-red-400);
+}
+
+.app-toolbar {
+    display: flex;
+    justify-content: flex-end;
 }

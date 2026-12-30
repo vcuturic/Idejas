@@ -1,0 +1,107 @@
+.post-card.p-card {
+    margin-bottom: 1rem;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: 5px;
+}
+
+.post-card .post-card-body {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+}
+
+.post-card-author {
+    display: flex;
+    flex: 0 0 8rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding-right: 1.5rem;
+    border-right: 1px solid var(--p-content-border-color);
+}
+
+.post-card-username {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.post-card-level {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--app-level-border-color);
+    color: var(--app-level-color);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.post-card-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    text-align: left;
+}
+
+.post-card .post-card-title {
+    margin: 0;
+    color: var(--app-heading-color);
+    overflow-wrap: anywhere;
+}
+
+.post-card-content {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.post-card-content .tiptap > :first-child {
+    margin-top: 0;
+}
+
+.post-card-content .tiptap > :last-child {
+    margin-bottom: 0;
+}
+
+.post-card .post-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.post-votes {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.post-votes .p-button.post-vote-like,
+.post-votes .p-button.post-vote-like:not(:disabled):hover {
+    color: var(--app-like-color);
+}
+
+.post-votes .p-button.post-vote-dislike,
+.post-votes .p-button.post-vote-dislike:not(:disabled):hover {
+    color: var(--app-dislike-color);
+}
+
+.post-card-tags {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+    .post-card .post-card-body {
+        flex-direction: column;
+    }
+
+    .post-card-author {
+        flex-basis: auto;
+        padding: 0 0 1rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--p-content-border-color);
+    }
+}
