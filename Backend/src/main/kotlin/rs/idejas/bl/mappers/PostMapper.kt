@@ -1,6 +1,7 @@
 package rs.idejas.bl.mappers
 
 import org.springframework.stereotype.Component
+import rs.idejas.api.dto.ideas.IdeaDetailsDTO
 import rs.idejas.api.dto.posts.CreatePostRequest
 import rs.idejas.api.dto.posts.PostDTO
 import rs.idejas.dal.entities.Post
@@ -8,16 +9,19 @@ import rs.idejas.dal.entities.User
 import java.time.Instant
 
 @Component
-class PostMapper {
-    fun toDTO(post: Post) = PostDTO(
+class PostMapper(
+    private val userMapper: UserMapper
+) {
+    fun toDTO(post: Post, idea: IdeaDetailsDTO?) = PostDTO(
         id = post.id!!,
-        authorId = post.author.id!!,
+        author = userMapper.toSummaryDTO(post.author),
         title = post.title,
         content = post.content,
         createdAt = post.createdAt!!,
         updatedAt = post.updatedAt!!,
         deletedAt = post.deletedAt,
-        status = post.status
+        status = post.status,
+        idea = idea
     )
 
     fun toEntity(
