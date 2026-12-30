@@ -1,9 +1,12 @@
-import type { User } from "./User";
+import type { IdeaDetails } from "./IdeaDetails";
+import type { UserSummary } from "./UserSummary";
 
 export interface Post {
     id: number;
     title: string | null;
     content: string;
-    author: User;
+    author: UserSummary;
     createdAt: string;
+    // null for a standard post
+    idea: IdeaDetails | null;
 }
